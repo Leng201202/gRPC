@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+package stocktrading;
+option java_package = "com.leng.grpc";
+option java_outer_classname = "StockTradingProto";
+
+service StockTrading{
+    //Unary RPC
+    rpc GetStockPrice (StockRequest) returns (StockResponse);
+}
+message StockRequest {
+    string symbol = 1;
+}
+message StockResponse {
+    string symbol = 1;
+    double price = 2;
+    string timestamp = 3;
+}
